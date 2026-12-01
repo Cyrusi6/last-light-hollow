@@ -41,9 +41,9 @@ export function drawResourceNode(ctx, node, time) {
   if (node.type === "tree") {
     ctx.fillStyle = "#6b4a2b"; ctx.fillRect(node.x - 6, node.y - 6, 12, 30);
     ctx.fillStyle = "#3d7d3a";
-    ctx.beginPath(); ctx.arc(node.x + sway, node.y - 26, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(node.x + sway, node.y - 30, 31, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#4c9147";
-    ctx.beginPath(); ctx.arc(node.x - 14 + sway, node.y - 14, 17, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(node.x - 17 + sway, node.y - 16, 20, 0, Math.PI * 2); ctx.fill();
   } else if (node.type === "resin") {
     drawPine(ctx, node.x, node.y + 16, 1.05, "day");
     ctx.fillStyle = "#e8a91c";
@@ -56,9 +56,9 @@ export function drawResourceNode(ctx, node, time) {
     ctx.fillStyle = "#a9b3bf"; ctx.fillRect(node.x - 8, node.y - 12, 14, 6);
   } else if (node.type === "berry") {
     ctx.fillStyle = "#3f7d3c";
-    ctx.beginPath(); ctx.arc(node.x, node.y, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(node.x, node.y, 24, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#c94f7c";
-    for (const [ox, oy] of [[-9, -4], [7, -9], [2, 7], [11, 4]]) { ctx.beginPath(); ctx.arc(node.x + ox, node.y + oy, 4.5, 0, Math.PI * 2); ctx.fill(); }
+    for (const [ox, oy] of [[-11, -5], [8, -11], [2, 8], [13, 5]]) { ctx.beginPath(); ctx.arc(node.x + ox, node.y + oy, 5.5, 0, Math.PI * 2); ctx.fill(); }
   }
   if (node.hp < node.maxHp) { // harvest progress ring
     ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3;
@@ -105,8 +105,8 @@ export function drawBuilding(ctx, b, time) {
 export function drawCreature(ctx, c, time) {
   if (c.kind === "boar") {
     ctx.fillStyle = "#7a5230";
-    ctx.beginPath(); ctx.ellipse(c.x, c.y, 26, 17, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(c.x + Math.cos(c.angle) * 22, c.y + Math.sin(c.angle) * 10, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(c.x, c.y, 33, 21, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(c.x + Math.cos(c.angle) * 28, c.y + Math.sin(c.angle) * 12, 14, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#f5eeda";
     ctx.beginPath(); ctx.moveTo(c.x + 26, c.y + 4); ctx.lineTo(c.x + 33, c.y - 3); ctx.lineTo(c.x + 29, c.y + 9); ctx.closePath(); ctx.fill();
     ctx.fillStyle = "#1c1c1c"; ctx.beginPath(); ctx.arc(c.x + 24, c.y - 3, 2.6, 0, Math.PI * 2); ctx.fill();
@@ -116,15 +116,15 @@ export function drawCreature(ctx, c, time) {
   } else {
     // Shadow wolf: deep purple body, tall ears, glowing red eyes.
     ctx.fillStyle = "#241a3d";
-    ctx.beginPath(); ctx.ellipse(c.x, c.y, 27, 16, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(c.x + Math.cos(c.angle) * 24, c.y + Math.sin(c.angle) * 8, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(c.x, c.y, 34, 20, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(c.x + Math.cos(c.angle) * 30, c.y + Math.sin(c.angle) * 10, 15, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath();
     ctx.moveTo(c.x + 14, c.y - 12); ctx.lineTo(c.x + 18, c.y - 24); ctx.lineTo(c.x + 23, c.y - 11); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = "#241a3d"; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.moveTo(c.x - 24, c.y - 4); ctx.lineTo(c.x - 38, c.y - 12 + Math.sin(time * 6 + c.x) * 3); ctx.stroke();
     ctx.fillStyle = "#ff3b30";
-    ctx.beginPath(); ctx.arc(c.x + 27, c.y - 3, 3.2, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(c.x + 21, c.y - 5, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(c.x + 34, c.y - 4, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(c.x + 26, c.y - 6, 3.4, 0, Math.PI * 2); ctx.fill();
     if (c.state === "lunge" && c.lungeWarn > 0) { // telegraphed pounce arc
       ctx.strokeStyle = "rgba(255,59,48,0.75)"; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
       ctx.beginPath(); ctx.moveTo(c.x, c.y);
@@ -140,12 +140,12 @@ export function drawSurvivor(ctx, state, time) {
   ctx.fillStyle = "rgba(0,0,0,0.25)";
   ctx.beginPath(); ctx.ellipse(p.x, p.y + 18, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = p.hurtFlash > 0 ? "#e5484d" : "#31597f"; // coat
-  ctx.beginPath(); ctx.arc(p.x, p.y + bob, 16, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(p.x, p.y + bob, 20, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = "#f2c79b"; // head
-  ctx.beginPath(); ctx.arc(p.x, p.y - 12 + bob, 9.5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#5b3a22"; ctx.fillRect(p.x - 9.5, p.y - 21 + bob, 19, 6); // cap brim
-  ctx.strokeStyle = "#ffd23e"; ctx.lineWidth = 6; // the yellow scarf, his signature
-  ctx.beginPath(); ctx.arc(p.x, p.y - 4 + bob, 10, 0.25, Math.PI - 0.25); ctx.stroke();
+  ctx.beginPath(); ctx.arc(p.x, p.y - 15 + bob, 11.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#5b3a22"; ctx.fillRect(p.x - 11.5, p.y - 26 + bob, 23, 7); // cap brim
+  ctx.strokeStyle = "#ffd23e"; ctx.lineWidth = 7; // the yellow scarf, his signature
+  ctx.beginPath(); ctx.arc(p.x, p.y - 5 + bob, 12.5, 0.25, Math.PI - 0.25); ctx.stroke();
   // Stone axe toward the aim; swings in an arc.
   const swing = p.swingTime > 0 ? Math.sin((0.22 - p.swingTime) / 0.22 * Math.PI) * 0.9 : 0;
   const a = p.aimAngle + swing - 0.5;

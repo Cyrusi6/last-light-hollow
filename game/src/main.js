@@ -172,6 +172,15 @@ function update(dt) {
 
 function render() {
   ctx.clearRect(0, 0, state.width, state.height);
+  ctx.save();
+  if (state.shotMode) {
+    // Screenshot scenes zoom in on the survivor so every element of the
+    // survival loop reads clearly even in a small thumbnail.
+    const zoom = 1.45;
+    ctx.translate(state.width / 2, state.height / 2);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-state.player.x, -state.player.y + 40);
+  }
   drawWorld(ctx, state);
   const sorted = [...state.resources.filter((n) => n.alive), ...state.buildings, ...state.creatures].sort((a, b) => a.y - b.y);
   for (const thing of sorted) {
@@ -182,6 +191,7 @@ function render() {
   drawSurvivor(ctx, state, state.time);
   drawDropsAndParticles(ctx, state, state.time);
   drawLightRadius(ctx, state);
+  ctx.restore();
   drawHealthBar(ctx, state);
   drawHungerBar(ctx, state);
   drawClockRing(ctx, state);
