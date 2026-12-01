@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Last Light Hollow — a tiny survival game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #101623; min-height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; font-family: system-ui, sans-serif; color: #e8ecf5; }
+  h1 { font-size: 22px; margin: 14px 0 4px; letter-spacing: 0.04em; }
+  p { margin: 0 0 10px; font-size: 14px; color: #aeb9cc; max-width: 900px; text-align: center; }
+  canvas { background: #2c4630; box-shadow: 0 12px 44px rgba(0,0,0,0.55); border-radius: 6px; max-width: 96vw; height: auto; }
+</style>
+</head>
+<body>
+<h1>🕯️ Last Light Hollow</h1>
+<p>You are the lamp-keeper, lost in a hollow where shadow wolves fear firelight. Gather by day, build at dusk, hold the light for 3 nights. WASD move · mouse aim · click chop · E gather/feed/cook · Q eat · B build · Space roll.</p>
+<canvas id="game" width="1280" height="800"></canvas>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
