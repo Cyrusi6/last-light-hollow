@@ -27,7 +27,7 @@ export function drawHungerBar(ctx, state) {
 
 // A ring clock: the filled arc is the part of the cycle already gone.
 export function drawClockRing(ctx, state) {
-  const cx = state.width - 58; const cy = 52; const r = 34;
+  const cx = state.width - 158; const cy = 52; const r = 34;
   const phase = phaseAt(state.cycleTime);
   ctx.fillStyle = "rgba(12,16,24,0.72)";
   ctx.beginPath(); ctx.arc(cx, cy, r + 7, 0, Math.PI * 2); ctx.fill();

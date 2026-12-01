@@ -11,6 +11,7 @@ export function attachInput(state, canvas, handlers) {
     else if (event.code === "KeyB") handlers.onToggleBuild();
     else if (event.code === "KeyP") handlers.onTogglePause();
     else if (event.code === "KeyM") handlers.onToggleMute();
+    else if (event.code === "KeyS") handlers.onScreenshot();
     else if (event.code === "KeyR" && (state.gameOver || state.victory)) handlers.onRestart();
     else if (event.code.startsWith("Digit")) {
       const n = Number(event.code.slice(5));

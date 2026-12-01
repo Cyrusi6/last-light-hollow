@@ -222,16 +222,41 @@ attachInput(state, canvas, {
   onRoll: () => startRoll(state),
   onTogglePause: () => { state.paused = !state.paused; },
   onToggleMute: () => setMuted(!isMuted()),
+  onScreenshot: () => downloadCanvasScreenshot(),
   onRestart: () => { state = createGameState(); },
 });
 
+// Built-in screenshot export: pressing S saves the current canvas as a JPEG,
+// and a screenshot scene opened with &export=1 saves itself after a few frames.
+// The screenshots in the entry are produced by the game itself, never edited.
+const SHOT_FILE_NAMES = { day: "1-day-gather.jpg", build: "2-dusk-build.jpg", night: "3-night-wolves.jpg", dawn: "4-dawn-feast.jpg" };
+
+export function downloadCanvasScreenshot() {
+  const name = SHOT_FILE_NAMES[params.get("shot")] || "last-light-hollow.jpg";
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+  }, "image/jpeg", 0.88);
+}
+
 let lastTimestamp = 0;
+let framesRendered = 0;
+let autoExported = false;
 function frame(timestamp) {
   const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000 || 0);
   lastTimestamp = timestamp;
   if (!state.shotMode && !state.paused && !state.gameOver && !state.victory) update(dt);
   else state.time += dt;
   render();
+  framesRendered += 1;
+  if (params.get("export") === "1" && state.shotMode && !autoExported && framesRendered >= 6) {
+    autoExported = true;
+    downloadCanvasScreenshot();
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
