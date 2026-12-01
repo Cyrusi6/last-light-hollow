@@ -82,7 +82,7 @@ export function applyShotScene(state, name) {
   } else if (name === "dawn") {
     // The payoff beat: the fire still burns, cooked meat is ready, the
     // hunger bar is recovering and the last wolf retreats into the trees.
-    state.cycleTime = 8; state.phase = "day"; state.dayCount = 2;
+    state.cycleTime = 8; state.phase = "day"; state.dayCount = 2; state.nightsSurvived = 1;
     p.x = 620; p.y = 470; p.aimAngle = 0.4; p.health = 88; p.hunger = 67;
     const fire = createBuilding("campfire", 700, 408); fire.fuel = 22;
     state.buildings.push(fire);

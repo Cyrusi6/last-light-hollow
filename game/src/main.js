@@ -198,7 +198,7 @@ function render() {
   drawBackpackBar(ctx, state);
   drawBuildMenu(ctx, state);
   drawBanner(ctx, state);
-  drawControlsHint(ctx, state);
+  if (!state.shotMode) drawControlsHint(ctx, state);
   if (state.paused) overlay("PAUSED — press P to continue");
   if (state.gameOver) overlay(`The hollow claims another keeper… You fell on Night ${state.dayCount}. Press R to try again`);
   if (state.victory) overlay("☀ RESCUED! You survived all 3 nights of Last Light Hollow — press R to play again");
