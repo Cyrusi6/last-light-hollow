@@ -48,7 +48,7 @@ export function applyShotScene(state, name) {
     state.backpack.wood = 2; state.backpack.stone = 1; state.backpack.berry = 2;
     state.drops.push({ item: "wood", x: 596, y: 516, color: "#b07a3f" });
     state.drops.push({ item: "wood", x: 574, y: 530, color: "#b07a3f" });
-    state.creatures.push({ kind: "boar", x: 420, y: 516, hp: 3, state: "charge", t: 1, angle: 0.08, speed: 55 });
+    state.creatures.push({ kind: "boar", x: 466, y: 522, hp: 3, state: "charge", t: 1, angle: 0.08, speed: 55 });
     state.banner = { text: "Day 1 — chop, gather, build before dark!", t: 999 };
   } else if (name === "build") {
     // The build beat: campfire lit, fences up, the build menu open with its
@@ -63,6 +63,10 @@ export function applyShotScene(state, name) {
     state.buildMenuOpen = true; state.buildChoice = "torch";
     state.banner = { text: "Dusk — wolves fear firelight. Build your camp!", t: 999 };
     state.creatures.push(wolfAt(1004, 348, Math.PI, "stalk"));
+    // Fireflies drift in the dusk air.
+    for (const [fx, fy] of [[520, 360], [760, 330], [880, 430], [470, 470], [700, 560], [960, 520]]) {
+      state.particles.push({ x: fx, y: fy, vx: 0, vy: 0, t: 2, life: 2, color: "#d8f79a", size: 4 });
+    }
   } else if (name === "night") {
     // The danger beat: the camp holds a ring of light, wolves stalk the
     // edge and one lunges in along its telegraphed arc.
@@ -79,6 +83,10 @@ export function applyShotScene(state, name) {
     state.creatures.push(wolfAt(852, 330, 2.4, "stalk"));
     state.creatures.push(wolfAt(884, 548, -2.6, "lunge"));
     state.banner = { text: "Night 1 — stay in the firelight! Feed it wood", t: 999 };
+    // Embers rise off the campfire into the night air.
+    for (let i = 0; i < 8; i++) {
+      state.particles.push({ x: 622 + (i % 4) * 11, y: 372 - i * 4, vx: 0, vy: -14, t: 2, life: 2, color: "#ffb066", size: 4 });
+    }
   } else if (name === "dawn") {
     // The payoff beat: the fire still burns, cooked meat is ready, the
     // hunger bar is recovering and the last wolf retreats into the trees.
@@ -89,8 +97,8 @@ export function applyShotScene(state, name) {
     state.buildings.push(createBuilding("tent", 812, 372));
     addBerryBush(state, 512, 416);
     state.backpack.wood = 3; state.backpack.stone = 2; state.backpack.meat = 1; state.backpack.cooked = 1;
-    state.drops.push({ item: "meat", x: 646, y: 518, color: "#d96a55" });
-    state.drops.push({ item: "cooked", x: 726, y: 458, color: "#a34d28" });
+    state.drops.push({ item: "meat", x: 628, y: 524, color: "#d96a55" });
+    state.drops.push({ item: "cooked", x: 676, y: 530, color: "#a34d28" });
     state.creatures.push(wolfAt(330, 302, 2.8, "retreat"));
     state.banner = { text: "You survived Night 1!  Cooked meat: +55 food", t: 999 };
     for (let i = 0; i < 10; i++) {

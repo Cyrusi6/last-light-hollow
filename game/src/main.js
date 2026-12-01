@@ -8,7 +8,7 @@ import { createSurvivor, moveSurvivor, swingAxe, startRoll, updateSurvivorNeeds 
 import { createBackpack, addGatheredItem, eatBestFood } from "./inventory-backpack.js";
 import { RECIPES, createBuilding, updateBuildings, feedNearestCampfire, cookNearestMeat, isInLight } from "./crafting-building.js";
 import { spawnDuskBoar, spawnNightWolves, updateCreatures, applyAxeHit } from "./creatures-threats.js";
-import { drawWorld, drawResourceNode, drawBuilding, drawCreature, drawSurvivor, drawDropsAndParticles, drawLightRadius } from "./render-canvas.js";
+import { drawWorld, drawResourceNode, drawBuilding, drawCreature, drawSurvivor, drawDropsAndParticles, drawLightRadius, drawVignette } from "./render-canvas.js";
 import { drawHealthBar, drawHungerBar, drawClockRing, drawBackpackBar, drawBuildMenu, drawBanner, drawControlsHint } from "./hud-readouts.js";
 import { attachInput } from "./input-controls.js";
 import { applyShotScene } from "./shot-scenes.js";
@@ -192,6 +192,7 @@ function render() {
   drawDropsAndParticles(ctx, state, state.time);
   drawLightRadius(ctx, state);
   ctx.restore();
+  drawVignette(ctx, state);
   drawHealthBar(ctx, state);
   drawHungerBar(ctx, state);
   drawClockRing(ctx, state);

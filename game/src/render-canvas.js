@@ -38,6 +38,8 @@ function drawPine(ctx, x, y, scale, phase) {
 
 export function drawResourceNode(ctx, node, time) {
   const sway = Math.sin(time * 1.4 + node.wobble) * 2;
+  ctx.fillStyle = "rgba(0,0,0,0.18)";
+  ctx.beginPath(); ctx.ellipse(node.x, node.y + 15, node.radius * 0.95, 6, 0, 0, Math.PI * 2); ctx.fill();
   if (node.type === "tree") {
     ctx.fillStyle = "#6b4a2b"; ctx.fillRect(node.x - 6, node.y - 6, 12, 30);
     ctx.fillStyle = "#3d7d3a";
@@ -67,6 +69,8 @@ export function drawResourceNode(ctx, node, time) {
 }
 
 export function drawBuilding(ctx, b, time) {
+  ctx.fillStyle = "rgba(0,0,0,0.18)";
+  ctx.beginPath(); ctx.ellipse(b.x, b.y + 17, b.type === "tent" ? 38 : 27, 7, 0, 0, Math.PI * 2); ctx.fill();
   if (b.type === "campfire") {
     ctx.fillStyle = "#7d8590";
     for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2; ctx.beginPath(); ctx.arc(b.x + Math.cos(a) * 24, b.y + Math.sin(a) * 14, 6, 0, Math.PI * 2); ctx.fill(); }
@@ -103,13 +107,23 @@ export function drawBuilding(ctx, b, time) {
 }
 
 export function drawCreature(ctx, c, time) {
+  ctx.fillStyle = "rgba(0,0,0,0.22)";
+  ctx.beginPath(); ctx.ellipse(c.x, c.y + 17, 32, 8, 0, 0, Math.PI * 2); ctx.fill();
   if (c.kind === "boar") {
+    const hx = c.x + Math.cos(c.angle) * 28; const hy = c.y + Math.sin(c.angle) * 12;
     ctx.fillStyle = "#7a5230";
     ctx.beginPath(); ctx.ellipse(c.x, c.y, 33, 21, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(c.x + Math.cos(c.angle) * 28, c.y + Math.sin(c.angle) * 12, 14, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#f5eeda";
-    ctx.beginPath(); ctx.moveTo(c.x + 26, c.y + 4); ctx.lineTo(c.x + 33, c.y - 3); ctx.lineTo(c.x + 29, c.y + 9); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#1c1c1c"; ctx.beginPath(); ctx.arc(c.x + 24, c.y - 3, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#5d3d22"; // dark bristle stripe along the back
+    ctx.beginPath(); ctx.ellipse(c.x - 2, c.y - 13, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#7a5230";
+    ctx.beginPath(); ctx.arc(hx, hy, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#7a5230"; // ear
+    ctx.beginPath(); ctx.moveTo(hx - 8, hy - 10); ctx.lineTo(hx - 2, hy - 19); ctx.lineTo(hx + 3, hy - 9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#96684a"; // snout
+    ctx.beginPath(); ctx.arc(hx + Math.cos(c.angle) * 12, hy + Math.sin(c.angle) * 5 + 2, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f5eeda"; // curved tusk
+    ctx.beginPath(); ctx.moveTo(hx + 8, hy + 7); ctx.lineTo(hx + 17, hy - 2); ctx.lineTo(hx + 12, hy + 10); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#1c1c1c"; ctx.beginPath(); ctx.arc(hx + 3, hy - 4, 3.4, 0, Math.PI * 2); ctx.fill();
     if (c.state === "wander") return;
     ctx.fillStyle = "rgba(200,180,150,0.5)"; // charge dust
     ctx.beginPath(); ctx.arc(c.x - Math.cos(c.angle) * 30, c.y + 12, 9 + Math.sin(time * 16) * 2, 0, Math.PI * 2); ctx.fill();
@@ -173,6 +187,16 @@ export function drawDropsAndParticles(ctx, state, time) {
     ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
     ctx.globalAlpha = 1;
   }
+}
+
+// A soft vignette darkens the corners so the lit center of the hollow —
+// the survivor and his fire — pulls the eye in every screenshot.
+export function drawVignette(ctx, state) {
+  const g = ctx.createRadialGradient(state.width / 2, state.height / 2, state.height * 0.42, state.width / 2, state.height / 2, state.height * 0.98);
+  g.addColorStop(0, "rgba(0,0,0,0)");
+  g.addColorStop(1, "rgba(0,0,0,0.20)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, state.width, state.height);
 }
 
 // Night darkness with firelight holes, plus a small lamp glow at the player.
